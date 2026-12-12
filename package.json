@@ -1,0 +1,11 @@
+{
+  "name": "focus-timer",
+  "version": "1.1.0",
+  "description": "FocusTimer — Pomodoro tập trung sâu, thống kê streak, âm thanh",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "serve": "python3 -m http.server 8080"
+  },
+  "license": "MIT"
+}

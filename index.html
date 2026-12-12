@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FocusTimer — Pomodoro tập trung sâu với thống kê, streak và âm thanh.">
+<title>FocusTimer — Pomodoro Tập trung sâu</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo"><i>🍅</i><div>FocusTimer</div></div>
+  <div class="tagline">Pomodoro • Deep Work • Streak</div>
+</header>
+
+<div class="modes" role="tablist" aria-label="Chế độ">
+  <button class="active" data-mode="focus" role="tab" aria-selected="true">🍅 Focus <span id="focusLabel">25p</span></button>
+  <button data-mode="short" role="tab" aria-selected="false">☕ Ngắn <span id="shortLabel">5p</span></button>
+  <button data-mode="long" role="tab" aria-selected="false">🌿 Dài <span id="longLabel">15p</span></button>
+</div>
+
+<div class="timer-wrap" role="timer" aria-live="polite" aria-label="Đồng hồ đếm ngược">
+  <svg viewBox="0 0 320 320" width="320" height="320" aria-hidden="true">
+    <defs>
+      <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f97316"/>
+        <stop offset="100%" stop-color="#ec4899"/>
+      </linearGradient>
+    </defs>
+    <circle class="circle-bg" cx="160" cy="160" r="145" fill="none" stroke-width="12"/>
+    <circle class="circle-prog" id="prog" cx="160" cy="160" r="145" fill="none" stroke-width="12"
+            stroke-dasharray="911.058" stroke-dashoffset="0"/>
+  </svg>
+  <div class="time">
+    <b id="time">25:00</b>
+    <small id="status">Sẵn sàng tập trung</small>
+    <div class="mode-pill" id="modePill">FOCUS</div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="btn-main" id="toggleBtn" onclick="togglePause()">▶ Bắt đầu</button>
+  <button class="btn-ghost" onclick="resetTimer()">↺ Reset</button>
+  <button class="btn-ghost" onclick="skipPhase()">⏭ Bỏ qua</button>
+</div>
+
+<div class="settings">
+  <label>Focus <input type="number" id="sFocus" value="25" min="1" max="120"> phút</label>
+  <label>Ngắn <input type="number" id="sShort" value="5" min="1" max="60"> phút</label>
+  <label>Dài <input type="number" id="sLong" value="15" min="1" max="60"> phút</label>
+  <label><input type="checkbox" id="sound" checked> Âm thanh</label>
+  <label><input type="checkbox" id="auto"> Tự chuyển chế độ</label>
+</div>
+
+<div class="stats">
+  <div class="stat"><b id="stToday">0</b><small>Hôm nay</small></div>
+  <div class="stat"><b id="stTotal">0</b><small>Tổng phiên</small></div>
+  <div class="stat"><b id="stStreak">0 🔥</b><small>Streak ngày</small></div>
+  <div class="stat"><b id="stCycle">0/4</b><small>Chu kỳ</small></div>
+</div>
+
+<div class="history">
+  <h3>🕒 Lịch sử phiên</h3>
+  <ul id="historyList"></ul>
+</div>
+
+<footer>
+  FocusTimer v1.1 • <span class="kbd">Space</span> bắt đầu/tạm dừng • <span class="kbd">R</span> reset • nhớ nghỉ đều đặn
+</footer>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
